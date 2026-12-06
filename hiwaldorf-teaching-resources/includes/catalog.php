@@ -3,7 +3,7 @@ if (!defined('ABSPATH')) exit;
 trait HTR_Catalog {
  static function catalog(){ $r=get_option('htr_external_catalog_v2',[]); return is_array($r)?$r:[]; }
  static function public_post($id){$p=$id?get_post($id):null;return $p && $p->post_type==='post' && $p->post_status==='publish' && !$p->post_password;}
- static function save_catalog($raw){
+ static function validate_catalog($raw){
   $rows=json_decode($raw,true,512,JSON_THROW_ON_ERROR); if(!is_array($rows)||array_values($rows)!==$rows)throw new Exception('资源必须为 JSON 数组');
   $out=[];$urls=[];$posts=[];$nodes=self::nodes();
   foreach($rows as $row){
@@ -18,7 +18,42 @@ trait HTR_Catalog {
    foreach(['original_title','author','source','date','language','country','edition','type','grade_range'] as $field)$e[$field]=sanitize_text_field($row[$field]??'');$e['summary']=sanitize_textarea_field($row['summary']??'');
    $out[$id]=$e;$urls[$url]=true;if($pid)$posts[$pid]=true;
   }
-  $value=array_values($out);if(!update_option('htr_external_catalog_v2',$value,false)&&self::catalog()!==$value)throw new Exception('资源保存失败');
+  return array_values($out);
+ }
+ static function persist_catalog($value){if(!update_option('htr_external_catalog_v2',$value,false)&&self::catalog()!==$value)throw new Exception('资源保存失败');
+ }
+
+ static function save_catalog($raw){self::persist_catalog(self::validate_catalog($raw));}
+ static function plan_import($raw,$mode,$old){
+  if(!in_array($mode,['append','update','replace'],true))throw new Exception('未知导入模式');
+  $incoming=self::validate_catalog($raw);$out=$mode==='replace'?[]:$old;$ids=[];$urls=[];$added=0;$updated=0;$skipped=0;
+  foreach($out as $i=>$e){$ids[$e['id']]=$i;$urls[$e['url']]=$i;}
+  foreach($incoming as $e){
+   $a=$ids[$e['id']]??null;$b=$urls[$e['url']]??null;
+   if($a!==null&&$b!==null&&$a!==$b)throw new Exception('ID 与 URL 指向不同资源：'.$e['id']);
+   $i=$a??$b;
+   if($i!==null){if($mode==='append'){$skipped++;continue;}
+    $prev=$out[$i];if($a===null||$b===null)throw new Exception('更新时 ID 或 URL 不一致：'.$e['id']);
+    foreach(['post_id','status','rights'] as $k)$e[$k]=$prev[$k];
+    $e['nodes']=array_values(array_unique(array_merge($prev['nodes'],$e['nodes'])));
+    if($e===$prev){$skipped++;continue;}$out[$i]=$e;$updated++;
+   }else{$ids[$e['id']]=count($out);$urls[$e['url']]=count($out);$out[]=$e;$added++;}
+  }
+  $out=self::validate_catalog(wp_json_encode($out));
+  return ['rows'=>$out,'message'=>sprintf('新增 %d，更新 %d，跳过 %d；导入前 %d，导入后 %d 项',$added,$updated,$skipped,count($old),count($out))];
+ }
+ static function import_catalog(){
+  $raw=wp_unslash($_POST['catalog']??'');$mode=sanitize_key($_POST['catalog_mode']??'append');$old=self::catalog();
+  $plan=self::plan_import($raw,$mode,$old);$key='htr_import_'.get_current_user_id();
+  if(($_POST['catalog_step']??'')==='commit'){
+   $preview=get_transient($key);if(!is_array($preview)||!hash_equals($preview['hash'],hash('sha256',serialize([$old,$raw,$mode]))))throw new Exception('预检已失效或数据已变化，请重新预检');
+   if($mode==='replace'&&($_POST['confirm_replace']??'')!=='1')throw new Exception('请确认覆盖');
+   self::persist_catalog($plan['rows']);delete_transient($key);return '导入完成：'.$plan['message'];
+  }
+  set_transient($key,['hash'=>hash('sha256',serialize([$old,$raw,$mode])),'raw'=>$raw,'mode'=>$mode,'message'=>$plan['message']],600);return '预检通过：'.$plan['message'].'。尚未写入，请确认导入。';
+ }
+ static function export_catalog(){
+  if(!current_user_can('manage_options'))wp_die('无权限');check_admin_referer('htr_export');nocache_headers();header('Content-Type: application/json; charset=UTF-8');header('Content-Disposition: attachment; filename="hiwaldorf-external-resources-'.gmdate('Ymd-His').'.json"');echo wp_json_encode(self::catalog(),JSON_PRETTY_PRINT|JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES);exit;
  }
  static function mutate_entry($mode){
   $rows=self::catalog(); $id=sanitize_key(wp_unslash($_POST['entry_id']??'')); $index=null;
@@ -50,7 +85,10 @@ trait HTR_Catalog {
   if(!$count)echo '<tr><td colspan="4">暂无匹配资源。</td></tr>';echo '</tbody></table><p>显示 '.esc_html($count).' / '.esc_html(count($rows)).' 项资源</p>';
  }
  static function catalog_admin(){
-  echo '<h2>外部资源档案</h2><p>JSON 数组：每项使用唯一 id、title、url、nodes（课程 ID 数组）。可选 post_id、status（original / guide / full）、rights（unknown / pending / granted / open / denied）、original_title、author、source、date、language、country、edition、type、grade_range、summary。保存将替换全部外部档案，不修改原文章关联。请先备份。</p><details><summary>可用课程 ID</summary><pre>'.esc_html(wp_json_encode(self::nodes(),JSON_PRETTY_PRINT|JSON_UNESCAPED_UNICODE)).'</pre></details><form method="post" action="'.esc_url(admin_url('admin-post.php')).'">';wp_nonce_field('htr_save');echo '<input type="hidden" name="action" value="htr_save"><input type="hidden" name="mode" value="catalog"><textarea name="catalog" rows="15" class="large-text code">'.esc_textarea(wp_json_encode(self::catalog(),JSON_PRETTY_PRINT|JSON_UNESCAPED_UNICODE)).'</textarea><button class="button button-primary" onclick="return confirm(\'确认替换外部资源档案？\')">保存外部资源</button></form>';
+  $preview=get_transient('htr_import_'.get_current_user_id());$mode=$preview['mode']??'append';
+  echo '<h2>外部资源导入与备份</h2><p>当前 '.count(self::catalog()).' 项。默认增量导入，已有资源不会被覆盖。更新模式保留译介、授权、关联文章及已有课程关联。</p><p><a class="button" href="'.esc_url(wp_nonce_url(admin_url('admin-post.php?action=htr_export_catalog'),'htr_export')).'">下载完整 JSON 备份</a></p><details><summary>可用课程 ID</summary><pre>'.esc_html(wp_json_encode(self::nodes(),JSON_PRETTY_PRINT|JSON_UNESCAPED_UNICODE)).'</pre></details><form method="post" action="'.esc_url(admin_url('admin-post.php')).'">';wp_nonce_field('htr_save');echo '<input type="hidden" name="action" value="htr_save"><input type="hidden" name="mode" value="catalog"><label>导入模式 <select name="catalog_mode">';foreach(['append'=>'增量导入（默认）','update'=>'更新导入','replace'=>'覆盖导入（危险）'] as $k=>$v)echo '<option value="'.$k.'" '.selected($mode,$k,false).'>'.esc_html($v).'</option>';echo '</select></label><textarea name="catalog" rows="15" class="large-text code" placeholder="粘贴 JSON 数组">'.esc_textarea($preview['raw']??'').'</textarea><button name="catalog_step" value="preview" class="button button-primary">预检 JSON</button>';
+  if(is_array($preview)){echo '<p>'.esc_html($preview['message']).'（尚未写入）</p>';if($mode==='replace')echo '<p><label><input type="checkbox" name="confirm_replace" value="1">确认完全替换当前外部资源</label></p>';echo '<button name="catalog_step" value="commit" class="button">确认导入</button>';}
+  echo '</form>';
  }
  static function render_entry($e){
   echo '<li class="htr-external"><strong>'.esc_html($e['title']).'</strong>';
