@@ -77,7 +77,7 @@ jobs:
           wp eval '
             $t = wp_get_theme();
             if ($t->get("Name") !== "HiWaldorf Magazine") { throw new RuntimeException("Unexpected theme name"); }
-            if ($t->get("Version") !== "3.0.0") { throw new RuntimeException("Unexpected version"); }
+            if ($t->get("Version") !== "3.0.1") { throw new RuntimeException("Unexpected version"); }
             if ($t->parent()) { throw new RuntimeException("Unexpected parent theme"); }
             if (get_stylesheet() !== "sparkle-childtheme" || get_template() !== "sparkle-childtheme") {
               throw new RuntimeException("Theme slugs differ unexpectedly");

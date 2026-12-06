@@ -2,7 +2,7 @@ from pathlib import Path
 import re
 from collections import Counter
 
-roots = [Path("yeahthemes-sparkle"), Path("sparkle-childtheme")]
+roots = [Path("sparkle-childtheme")]
 rules = {
  "removed_create_function": r"\bcreate_function\s*\(",
  "removed_each": r"(?<![\w>])\beach\s*\(",
@@ -34,7 +34,7 @@ for root in roots:
     if pat.search(line): hits.append((k,rel,n,line.strip()[:150]))
 count = Counter(x[0] for x in hits)
 with open("sparkle-static-audit.md","w") as f:
- f.write("# Sparkle two-theme full inventory and heuristic findings\n\n")
+ f.write("# Sparkle standalone full inventory and heuristic findings\n\n")
  f.write("Pattern matches are review candidates, not verified bugs. This is not a substitute for runtime testing or manual review.\n\n")
  f.write("Total files: "+str(len(inventory))+"; matches: "+str(len(hits))+"\n\n")
  f.write("## Candidate matches\n\n| Rule | File | Line | Context |\n|---|---|---:|---|\n")
