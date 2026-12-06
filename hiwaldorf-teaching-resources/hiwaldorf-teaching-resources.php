@@ -2,7 +2,7 @@
 /**
  * Plugin Name: HiWaldorf Teaching Resources
  * Description: JSON 课程框架与文章关联索引。
- * Version: 2.0.1
+ * Version: 2.0.2
  * Requires PHP: 7.4
  * Requires at least: 6.0
  */
@@ -19,3 +19,5 @@ add_action('admin_menu',['HiWaldorf_TR','menu']);add_action('admin_post_htr_save
 register_activation_hook(__FILE__, ['HTR_Database','install']);
 add_action('before_delete_post',['HTR_Database','delete_post']);
 add_action('admin_init',['HTR_Database','maybe_upgrade']);
+
+add_action('admin_post_htr_export_catalog',['HiWaldorf_TR','export_catalog']);
