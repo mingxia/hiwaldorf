@@ -6,11 +6,11 @@ trait HTR_Admin {
   if(!current_user_can('manage_options')) wp_die('无权限'); check_admin_referer('htr_save');
   try { $r=[]; $mode=sanitize_key($_POST['mode']??'');
    if(in_array($mode,['entry_save','entry_delete'],true)) { self::mutate_entry($mode); }
-   elseif($mode==='catalog') { self::save_catalog(wp_unslash($_POST['catalog']??'')); }
+   elseif($mode==='catalog') { $msg=self::import_catalog(); }
    elseif($mode==='import') { $r=json_decode(wp_unslash($_POST['json']??''),true,512,JSON_THROW_ON_ERROR); }
    elseif($mode==='course') { $key=sanitize_key($_POST['course']??''); if(!isset(self::nodes()[$key]))throw new Exception('未知课程'); $raw=trim(wp_unslash($_POST['ids']??'')); if($raw!==''&&!preg_match('/^\d+(?:[\s,]+\d+)*$/D',$raw))throw new Exception('请输入以逗号或空格分隔的数字 ID'); $r[$key]=$raw===''?[]:array_map('intval',preg_split('/[\s,]+/',$raw)); }
    else throw new Exception('未知操作');
-   if(!in_array($mode,['catalog','entry_save','entry_delete'],true)){ $r=self::clean($mode==='course'?[$key=>$r[$key]]:$r); HTR_Database::replace($r,$mode==='course'?$key:null); } $msg='已保存';
+   if(!in_array($mode,['catalog','entry_save','entry_delete'],true)){ $r=self::clean($mode==='course'?[$key=>$r[$key]]:$r); HTR_Database::replace($r,$mode==='course'?$key:null); } $msg=$msg??'已保存';
   }catch(Throwable $e){$msg='未保存：'.$e->getMessage();}
   set_transient('htr_notice_'.get_current_user_id(),$msg,60); wp_safe_redirect(add_query_arg('tab',in_array($mode??'',['entry_save','entry_delete'],true)?'external':(in_array($mode??'',['catalog','import'],true)?'backup':'courses'),admin_url('tools.php?page=hiwaldorf-tr')));exit;
  }
