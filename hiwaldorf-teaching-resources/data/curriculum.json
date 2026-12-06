@@ -1,0 +1,765 @@
+{
+  "schema_version": 2,
+  "grades": [
+    {
+      "id": "grade-01",
+      "name": "一年级",
+      "courses": [
+        {
+          "id": "g01-literacy",
+          "name": "字母与识字"
+        },
+        {
+          "id": "g01-fairy-tales",
+          "name": "童话"
+        },
+        {
+          "id": "g01-numbers",
+          "name": "数字的认识"
+        },
+        {
+          "id": "g01-arithmetic",
+          "name": "四则运算"
+        },
+        {
+          "id": "g01-form-drawing",
+          "name": "形线画"
+        },
+        {
+          "id": "g01-watercolor",
+          "name": "湿水彩"
+        },
+        {
+          "id": "g01-knitting",
+          "name": "棒针编织"
+        },
+        {
+          "id": "g01-music",
+          "name": "音乐与五音笛"
+        }
+      ]
+    },
+    {
+      "id": "grade-02",
+      "name": "二年级",
+      "courses": [
+        {
+          "id": "g02-fables",
+          "name": "寓言"
+        },
+        {
+          "id": "g02-legends",
+          "name": "人物传说"
+        },
+        {
+          "id": "g02-literacy",
+          "name": "阅读与写作"
+        },
+        {
+          "id": "g02-multiplication",
+          "name": "乘法表"
+        },
+        {
+          "id": "g02-arithmetic",
+          "name": "四则运算进阶"
+        },
+        {
+          "id": "g02-form-drawing",
+          "name": "对称形线画"
+        },
+        {
+          "id": "g02-watercolor",
+          "name": "湿水彩"
+        },
+        {
+          "id": "g02-crochet",
+          "name": "钩针编织"
+        },
+        {
+          "id": "g02-music",
+          "name": "音乐"
+        }
+      ]
+    },
+    {
+      "id": "grade-03",
+      "name": "三年级",
+      "courses": [
+        {
+          "id": "g03-farming",
+          "name": "农耕"
+        },
+        {
+          "id": "g03-building",
+          "name": "建房"
+        },
+        {
+          "id": "g03-trades",
+          "name": "传统职业"
+        },
+        {
+          "id": "g03-measurement",
+          "name": "度量衡"
+        },
+        {
+          "id": "g03-time",
+          "name": "时间"
+        },
+        {
+          "id": "g03-money",
+          "name": "货币"
+        },
+        {
+          "id": "g03-grammar",
+          "name": "语言与语法"
+        },
+        {
+          "id": "g03-creation",
+          "name": "创世故事"
+        },
+        {
+          "id": "g03-form-drawing",
+          "name": "形线画"
+        },
+        {
+          "id": "g03-handwork",
+          "name": "手工"
+        },
+        {
+          "id": "g03-painting",
+          "name": "绘画"
+        },
+        {
+          "id": "g03-music",
+          "name": "音乐"
+        }
+      ]
+    },
+    {
+      "id": "grade-04",
+      "name": "四年级",
+      "courses": [
+        {
+          "id": "g04-zoology",
+          "name": "动物学"
+        },
+        {
+          "id": "g04-geography",
+          "name": "家乡地理"
+        },
+        {
+          "id": "g04-local-history",
+          "name": "地方历史"
+        },
+        {
+          "id": "g04-mythology",
+          "name": "神话"
+        },
+        {
+          "id": "g04-writing",
+          "name": "语言与写作"
+        },
+        {
+          "id": "g04-fractions",
+          "name": "分数"
+        },
+        {
+          "id": "g04-form-drawing",
+          "name": "交织形线画"
+        },
+        {
+          "id": "g04-cross-stitch",
+          "name": "十字绣"
+        },
+        {
+          "id": "g04-painting",
+          "name": "绘画"
+        },
+        {
+          "id": "g04-music",
+          "name": "音乐"
+        }
+      ]
+    },
+    {
+      "id": "grade-05",
+      "name": "五年级",
+      "courses": [
+        {
+          "id": "g05-botany",
+          "name": "植物学"
+        },
+        {
+          "id": "g05-ancient-civilizations",
+          "name": "古代文明"
+        },
+        {
+          "id": "g05-greece",
+          "name": "古希腊历史"
+        },
+        {
+          "id": "g05-geography",
+          "name": "区域地理"
+        },
+        {
+          "id": "g05-writing",
+          "name": "语言与写作"
+        },
+        {
+          "id": "g05-decimals",
+          "name": "小数"
+        },
+        {
+          "id": "g05-geometry",
+          "name": "自由手绘几何"
+        },
+        {
+          "id": "g05-knitting",
+          "name": "四针编织"
+        },
+        {
+          "id": "g05-painting",
+          "name": "绘画"
+        },
+        {
+          "id": "g05-music",
+          "name": "音乐"
+        }
+      ]
+    },
+    {
+      "id": "grade-06",
+      "name": "六年级",
+      "courses": [
+        {
+          "id": "g06-mineralogy",
+          "name": "矿物学"
+        },
+        {
+          "id": "g06-physics",
+          "name": "物理"
+        },
+        {
+          "id": "g06-rome",
+          "name": "罗马历史"
+        },
+        {
+          "id": "g06-medieval-history",
+          "name": "中世纪历史"
+        },
+        {
+          "id": "g06-geography",
+          "name": "世界地理"
+        },
+        {
+          "id": "g06-business-math",
+          "name": "商业数学"
+        },
+        {
+          "id": "g06-geometry",
+          "name": "精确几何"
+        },
+        {
+          "id": "g06-writing",
+          "name": "语言与写作"
+        },
+        {
+          "id": "g06-woodwork",
+          "name": "木工"
+        },
+        {
+          "id": "g06-handwork",
+          "name": "手工"
+        },
+        {
+          "id": "g06-painting",
+          "name": "绘画"
+        },
+        {
+          "id": "g06-music",
+          "name": "音乐"
+        }
+      ]
+    },
+    {
+      "id": "grade-07",
+      "name": "七年级",
+      "courses": [
+        {
+          "id": "g07-chemistry",
+          "name": "化学"
+        },
+        {
+          "id": "g07-physics",
+          "name": "物理"
+        },
+        {
+          "id": "g07-physiology",
+          "name": "人体生理"
+        },
+        {
+          "id": "g07-astronomy",
+          "name": "天文学"
+        },
+        {
+          "id": "g07-renaissance",
+          "name": "文艺复兴"
+        },
+        {
+          "id": "g07-exploration",
+          "name": "地理大发现"
+        },
+        {
+          "id": "g07-geography",
+          "name": "世界地理"
+        },
+        {
+          "id": "g07-algebra",
+          "name": "代数"
+        },
+        {
+          "id": "g07-geometry",
+          "name": "几何"
+        },
+        {
+          "id": "g07-writing",
+          "name": "创意写作"
+        },
+        {
+          "id": "g07-perspective",
+          "name": "透视画"
+        },
+        {
+          "id": "g07-handwork",
+          "name": "手工"
+        },
+        {
+          "id": "g07-woodwork",
+          "name": "木工"
+        },
+        {
+          "id": "g07-music",
+          "name": "音乐"
+        }
+      ]
+    },
+    {
+      "id": "grade-08",
+      "name": "八年级",
+      "courses": [
+        {
+          "id": "g08-chemistry",
+          "name": "有机化学"
+        },
+        {
+          "id": "g08-physics",
+          "name": "物理"
+        },
+        {
+          "id": "g08-anatomy",
+          "name": "人体解剖"
+        },
+        {
+          "id": "g08-industrial-revolution",
+          "name": "工业革命"
+        },
+        {
+          "id": "g08-history",
+          "name": "近现代历史"
+        },
+        {
+          "id": "g08-geography",
+          "name": "世界地理"
+        },
+        {
+          "id": "g08-algebra",
+          "name": "代数"
+        },
+        {
+          "id": "g08-geometry",
+          "name": "立体几何"
+        },
+        {
+          "id": "g08-literature",
+          "name": "文学与写作"
+        },
+        {
+          "id": "g08-sewing",
+          "name": "缝纫"
+        },
+        {
+          "id": "g08-woodwork",
+          "name": "木工"
+        },
+        {
+          "id": "g08-drama",
+          "name": "戏剧"
+        },
+        {
+          "id": "g08-project",
+          "name": "学年项目"
+        }
+      ]
+    },
+    {
+      "id": "grade-09",
+      "name": "九年级",
+      "courses": [
+        {
+          "id": "g09-heat",
+          "name": "热学"
+        },
+        {
+          "id": "g09-chemistry",
+          "name": "化学"
+        },
+        {
+          "id": "g09-biology",
+          "name": "人体生物学"
+        },
+        {
+          "id": "g09-earth-science",
+          "name": "地球科学"
+        },
+        {
+          "id": "g09-history",
+          "name": "现代历史"
+        },
+        {
+          "id": "g09-literature",
+          "name": "文学"
+        },
+        {
+          "id": "g09-math",
+          "name": "数学"
+        },
+        {
+          "id": "g09-art",
+          "name": "黑白艺术"
+        },
+        {
+          "id": "g09-craft",
+          "name": "手工与工艺"
+        },
+        {
+          "id": "g09-drama",
+          "name": "戏剧"
+        }
+      ]
+    },
+    {
+      "id": "grade-10",
+      "name": "十年级",
+      "courses": [
+        {
+          "id": "g10-mechanics",
+          "name": "力学"
+        },
+        {
+          "id": "g10-chemistry",
+          "name": "化学"
+        },
+        {
+          "id": "g10-biology",
+          "name": "生物学"
+        },
+        {
+          "id": "g10-earth-science",
+          "name": "地球科学"
+        },
+        {
+          "id": "g10-surveying",
+          "name": "土地测量"
+        },
+        {
+          "id": "g10-trigonometry",
+          "name": "三角函数"
+        },
+        {
+          "id": "g10-history",
+          "name": "历史"
+        },
+        {
+          "id": "g10-literature",
+          "name": "诗歌与文学"
+        },
+        {
+          "id": "g10-art",
+          "name": "艺术"
+        },
+        {
+          "id": "g10-craft",
+          "name": "工艺"
+        }
+      ]
+    },
+    {
+      "id": "grade-11",
+      "name": "十一年级",
+      "courses": [
+        {
+          "id": "g11-electromagnetism",
+          "name": "电磁学"
+        },
+        {
+          "id": "g11-chemistry",
+          "name": "化学"
+        },
+        {
+          "id": "g11-cell-biology",
+          "name": "细胞生物学"
+        },
+        {
+          "id": "g11-astronomy",
+          "name": "天文学"
+        },
+        {
+          "id": "g11-geometry",
+          "name": "射影几何"
+        },
+        {
+          "id": "g11-history",
+          "name": "历史"
+        },
+        {
+          "id": "g11-literature",
+          "name": "文学"
+        },
+        {
+          "id": "g11-music",
+          "name": "音乐"
+        },
+        {
+          "id": "g11-art",
+          "name": "艺术"
+        },
+        {
+          "id": "g11-social-practice",
+          "name": "社会实践"
+        }
+      ]
+    },
+    {
+      "id": "grade-12",
+      "name": "十二年级",
+      "courses": [
+        {
+          "id": "g12-optics",
+          "name": "光学"
+        },
+        {
+          "id": "g12-chemistry",
+          "name": "化学"
+        },
+        {
+          "id": "g12-zoology",
+          "name": "动物学"
+        },
+        {
+          "id": "g12-evolution",
+          "name": "进化论"
+        },
+        {
+          "id": "g12-math",
+          "name": "数学"
+        },
+        {
+          "id": "g12-architecture",
+          "name": "建筑"
+        },
+        {
+          "id": "g12-philosophy",
+          "name": "哲学"
+        },
+        {
+          "id": "g12-literature",
+          "name": "文学"
+        },
+        {
+          "id": "g12-art-history",
+          "name": "艺术史"
+        },
+        {
+          "id": "g12-history",
+          "name": "历史"
+        },
+        {
+          "id": "g12-drama",
+          "name": "戏剧"
+        },
+        {
+          "id": "g12-project",
+          "name": "毕业项目"
+        }
+      ]
+    }
+  ],
+  "cross_grade": [
+    {
+      "id": "cg-lesson-planning",
+      "name": "主课设计与备课"
+    },
+    {
+      "id": "cg-rhythm",
+      "name": "晨圈与教学节奏"
+    },
+    {
+      "id": "cg-observation",
+      "name": "儿童观察"
+    },
+    {
+      "id": "cg-chalkboard",
+      "name": "黑板画"
+    },
+    {
+      "id": "cg-lesson-books",
+      "name": "主课本"
+    },
+    {
+      "id": "cg-storytelling",
+      "name": "语言与故事讲述"
+    },
+    {
+      "id": "cg-languages",
+      "name": "外语教学"
+    },
+    {
+      "id": "cg-music",
+      "name": "音乐教学"
+    },
+    {
+      "id": "cg-eurythmy",
+      "name": "优律司美"
+    },
+    {
+      "id": "cg-games",
+      "name": "体育与游戏"
+    },
+    {
+      "id": "cg-drama",
+      "name": "戏剧与班级剧"
+    },
+    {
+      "id": "cg-art",
+      "name": "艺术教学"
+    },
+    {
+      "id": "cg-craft",
+      "name": "手工与工艺"
+    },
+    {
+      "id": "cg-festivals",
+      "name": "节庆教学"
+    },
+    {
+      "id": "cg-assessment",
+      "name": "教学评估与学年报告"
+    },
+    {
+      "id": "cg-class-management",
+      "name": "班级管理与家校沟通"
+    },
+    {
+      "id": "cg-support",
+      "name": "特殊教育与学习支持"
+    },
+    {
+      "id": "cg-localization",
+      "name": "课程本土化"
+    }
+  ],
+  "vertical": [
+    {
+      "id": "vg-art",
+      "name": "艺术"
+    },
+    {
+      "id": "vg-art-appreciation",
+      "name": "艺术鉴赏"
+    },
+    {
+      "id": "vg-chemistry",
+      "name": "化学"
+    },
+    {
+      "id": "vg-english",
+      "name": "英语作为外语"
+    },
+    {
+      "id": "vg-eurythmy",
+      "name": "优律司美"
+    },
+    {
+      "id": "vg-languages",
+      "name": "外语"
+    },
+    {
+      "id": "vg-gardening",
+      "name": "园艺"
+    },
+    {
+      "id": "vg-geography",
+      "name": "地理"
+    },
+    {
+      "id": "vg-craft",
+      "name": "手工与工艺"
+    },
+    {
+      "id": "vg-history",
+      "name": "历史"
+    },
+    {
+      "id": "vg-home-economics",
+      "name": "家政与营养"
+    },
+    {
+      "id": "vg-mother-tongue",
+      "name": "母语"
+    },
+    {
+      "id": "vg-ict",
+      "name": "信息与计算机技术"
+    },
+    {
+      "id": "vg-math",
+      "name": "数学"
+    },
+    {
+      "id": "vg-music",
+      "name": "音乐"
+    },
+    {
+      "id": "vg-science",
+      "name": "自然科学"
+    },
+    {
+      "id": "vg-physics",
+      "name": "物理"
+    },
+    {
+      "id": "vg-projects",
+      "name": "项目与实践活动"
+    },
+    {
+      "id": "vg-puppetry",
+      "name": "木偶戏"
+    },
+    {
+      "id": "vg-social-studies",
+      "name": "社会研究"
+    },
+    {
+      "id": "vg-sport",
+      "name": "体育与体操"
+    },
+    {
+      "id": "vg-chalkboard",
+      "name": "黑板画"
+    },
+    {
+      "id": "vg-lesson-books",
+      "name": "主课本"
+    }
+  ]
+}
