@@ -1,4 +1,4 @@
-# HiWaldorf Teaching Resources 1.3.0
+# HiWaldorf Teaching Resources 2.0.2
 
 安装 ZIP 并启用插件，自动在当前 WordPress 数据库创建 `{prefix}hiwaldorf_teaching_resources`。工具 → 教学资源库管理关联。页面使用 `[hiwaldorf_teaching_resources]`。
 
@@ -14,3 +14,6 @@
 
 ## 2.0.0
 新增学科纵向课程指南（23 个分类节点），保留所有旧课程 ID、短代码及关联表。外部资源使用独立非自动加载 Option `htr_external_catalog_v2`，后台 JSON 编辑及备份；未预填资源。旧关联和外部档案分别备份。外部档案关联中文文章后，公开展示时仅链接公开且无密码的文章；旧关联不自动迁移。覆盖率分母包括新增纵向节点。上线前需测试真实 WordPress 数据库、后台保存及主题布局。
+
+## 2.0.2
+外部资源默认增量导入，按 ID 和 URL 去重。更新模式保留本地 post_id、status、rights 并合并课程关联；覆盖模式需明确确认。预检有效期十分钟，确认时重新验证数据；支持完整 JSON 下载。原有文章关联导入仍为覆盖模式。建议单管理员操作，升级前备份数据库。
