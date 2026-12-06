@@ -3,7 +3,6 @@ name: Sparkle PHP compatibility checks
 on:
   pull_request:
     paths:
-      - 'yeahthemes-sparkle/**'
       - 'sparkle-childtheme/**'
       - '.github/workflows/sparkle-php-lint.yml'
   workflow_dispatch:
@@ -40,7 +39,7 @@ jobs:
             if ! php -l "$file"; then
               failed=1
             fi
-          done < <(find yeahthemes-sparkle sparkle-childtheme -type f -name '*.php' -print0)
+          done < <(find sparkle-childtheme -type f -name '*.php' -print0)
           exit "$failed"
 
   phpcompatibility:
@@ -61,7 +60,7 @@ jobs:
         run: |
           /tmp/vendor/bin/phpcs --config-set installed_paths /tmp/vendor/phpcompatibility/php-compatibility
           set +e
-          /tmp/vendor/bin/phpcs --standard=PHPCompatibility --runtime-set testVersion 8.3 --extensions=php --report=full yeahthemes-sparkle sparkle-childtheme > phpcompatibility-8.3.txt 2>&1
+          /tmp/vendor/bin/phpcs --standard=PHPCompatibility --runtime-set testVersion 8.3 --extensions=php --report=full sparkle-childtheme > phpcompatibility-8.3.txt 2>&1
           code=$?
           cat phpcompatibility-8.3.txt | tail -n 150
           echo "PHPCompatibility exit code: $code (non-blocking during triage)"
@@ -88,5 +87,5 @@ jobs:
               echo "Syntax problem: $file"
               failed=1
             fi
-          done < <(find yeahthemes-sparkle sparkle-childtheme -type f -name '*.js' -print0)
+          done < <(find sparkle-childtheme -type f -name '*.js' -print0)
           exit "$failed"

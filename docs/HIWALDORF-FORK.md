@@ -1,3 +1,7 @@
+# Historical migration record
+
+The following describes the former two-theme arrangement, superseded by the standalone HiWaldorf Magazine. Since 3.0.1 the old parent is removed from the current repository tree. See [standalone migration](HIWALDORF-STANDALONE-MIGRATION.md) for current deployment guidance.
+
 # HiWaldorf Sparkle — maintained fork
 
 This repository contains HiWaldorf's maintained adaptation of the former

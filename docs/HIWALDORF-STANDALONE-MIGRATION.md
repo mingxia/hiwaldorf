@@ -3,8 +3,8 @@
 ## Decision
 
 - **Official WordPress theme directory remains `sparkle-childtheme/`.**
-- Visible theme name: **HiWaldorf Magazine**; maintained-fork version **3.0.0**.
-- The historical `yeahthemes-sparkle/` source is retained in this repository for review/rollback, but is **not required** in the production WordPress themes directory once the standalone build is fully validated.
+- Visible theme name: **HiWaldorf Magazine**; maintained-fork version **3.0.1**.
+- The historical `yeahthemes-sparkle/` source is removed from the current tree as of 3.0.1; it remains available in Git history and is not required by the standalone theme.
 - `sparkle-childtheme/style.css` no longer declares `Template:` and no longer imports `../yeahthemes-sparkle/style.css`.
 - `sparkle-childtheme/functions.php` is the former parent's bootstrap; the existing upstream include list already loads `custom-functions.php`, preserving historical dashboard counts.
 - All parent files missing in the child were copied into the child; where both contained a file with the same relative path, the child-specific file was retained.
@@ -65,5 +65,4 @@ logged-in Customizer live preview, so it is not deployment approval by itself.
 - PR #4 (`refactor/standalone-hiwaldorf-magazine`): this standalone theme
   migration, stacked on PR #3.
 
-Neither PR is merged without explicit approval. The old parent directory in
-GitHub remains for comparison and to preserve upstream source.
+Neither PR is merged without explicit approval. The old parent source remains available in Git history.
