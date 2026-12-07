@@ -2,7 +2,7 @@
 /**
  * Plugin Name: HiWaldorf Teaching Resources
  * Description: JSON 课程框架与文章关联索引。
- * Version: 2.0.2
+ * Version: 2.1.0
  * Requires PHP: 7.4
  * Requires at least: 6.0
  */
