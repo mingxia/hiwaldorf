@@ -760,6 +760,34 @@
     {
       "id": "vg-lesson-books",
       "name": "主课本"
+    },
+    {
+      "id": "vg-form-drawing",
+      "name": "形线画"
+    },
+    {
+      "id": "vg-sculpture",
+      "name": "泥塑与雕塑"
+    },
+    {
+      "id": "vg-biology",
+      "name": "生物"
+    },
+    {
+      "id": "vg-human-biology",
+      "name": "人体科学"
+    },
+    {
+      "id": "vg-earth-science",
+      "name": "地球科学"
+    },
+    {
+      "id": "vg-economics",
+      "name": "经济教育"
+    },
+    {
+      "id": "vg-drama",
+      "name": "戏剧与表演"
     }
   ]
 }
