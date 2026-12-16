@@ -224,6 +224,12 @@ form[role="search"] [type='submit']{
     margin-right: auto;
     overflow-wrap: anywhere;
 }
+/* Responsive AdSense needs a measurable parent before it selects a size. */
+.hiwaldorf-premium-ad-content.hiwaldorf-premium-ad-adsense {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
 .hiwaldorf-premium-ad-label {
     position: absolute;
     z-index: 2;
