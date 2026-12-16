@@ -230,6 +230,15 @@ form[role="search"] [type='submit']{
     min-width: 0;
     box-sizing: border-box;
 }
+/* Only collapse after AdSense explicitly reports an empty unit. */
+.hiwaldorf-premium-ad-adsense ins.adsbygoogle[data-ad-status="unfilled"] {
+    display: none !important;
+}
+/* Remove the placement margins when every unit is explicitly unfilled.
+ * Older browsers still benefit from the rule above. */
+.hiwaldorf-premium-ad:has(.hiwaldorf-premium-ad-adsense ins.adsbygoogle[data-ad-status="unfilled"]):not(:has(.hiwaldorf-premium-ad-adsense ins.adsbygoogle:not([data-ad-status="unfilled"]))) {
+    display: none;
+}
 .hiwaldorf-premium-ad-label {
     position: absolute;
     z-index: 2;

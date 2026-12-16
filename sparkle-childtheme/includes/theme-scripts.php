@@ -113,7 +113,9 @@ if( !function_exists( 'yt_theme_scripts' ) ) {
 		/**
 		 * Loads our default stylesheet.
 		 */
-		wp_enqueue_style( 'theme-default-style', get_stylesheet_uri(), array(), '2.0.5' );
+		$stylesheet_path = get_stylesheet_directory() . '/style.css';
+		$stylesheet_version = is_file( $stylesheet_path ) ? filemtime( $stylesheet_path ) : false;
+		wp_enqueue_style( 'theme-default-style', get_stylesheet_uri(), array(), $stylesheet_version ? (string) $stylesheet_version : $version );
 		
 		/**
 		 * Dynamic stylesheet.
