@@ -117,6 +117,10 @@ jobs:
             echo "Legacy option key, _post_views and Customize hooks passed.\\n";
           ' --path=/tmp/hiwaldorf-wp --allow-root
 
+      - name: Verify ebook shortcode in WordPress
+        shell: bash
+        run: wp eval-file "$GITHUB_WORKSPACE/scripts/hiwaldorf-ebook-smoke.php" --path=/tmp/hiwaldorf-wp --allow-root
+
       - name: Render pages and report PHP errors
         shell: bash
         run: |
