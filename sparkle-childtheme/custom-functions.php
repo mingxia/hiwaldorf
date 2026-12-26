@@ -209,3 +209,6 @@ require_once get_template_directory() . '/includes/hiwaldorf-ad-clicks.php';
 
 // Reusable trust-based ebook distribution shortcode.
 require_once get_template_directory() . '/includes/hiwaldorf-ebook.php';
+
+// Annual Donor+ campaign settings and public progress bar.
+require_once get_template_directory() . '/includes/hiwaldorf-donation.php';

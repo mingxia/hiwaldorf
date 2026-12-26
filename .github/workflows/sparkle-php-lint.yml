@@ -5,6 +5,7 @@ on:
     paths:
       - 'sparkle-childtheme/**'
       - '.github/workflows/sparkle-php-lint.yml'
+      - 'scripts/test-hiwaldorf-donation.php'
   workflow_dispatch:
 
 jobs:
@@ -41,6 +42,9 @@ jobs:
             fi
           done < <(find sparkle-childtheme -type f -name '*.php' -print0)
           exit "$failed"
+
+      - name: Test annual Donor+ campaign
+        run: php scripts/test-hiwaldorf-donation.php
 
   phpcompatibility:
     runs-on: ubuntu-latest
