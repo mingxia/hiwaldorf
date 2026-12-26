@@ -109,6 +109,9 @@ if (parent.frames.length > 0) top.location.replace(document.location);
 		</div>
 
 		<?php
+		// Annual Donor+ progress (independent of the news ticker).
+		hiwaldorf_donation_render();
+
 		// newsticker
 		if ( yt_get_options('site_news_tickers_mode') && ( is_front_page() || is_singular('post') ) ) {
 			get_template_part( 'includes/templates/site-newsticker' );

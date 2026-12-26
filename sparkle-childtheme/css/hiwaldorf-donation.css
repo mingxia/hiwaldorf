@@ -1,0 +1,78 @@
+.hiwaldorf-donation {
+    background: #fff4e7;
+    border-bottom: 1px solid #eadccd;
+    color: #98451d;
+    font-size: 14px;
+    line-height: 1.4;
+}
+.hiwaldorf-donation .hiwaldorf-donation-inner {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 24px;
+    min-height: 54px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+}
+/* Bootstrap's container clearfix would otherwise participate in the grid. */
+.hiwaldorf-donation-inner::before,
+.hiwaldorf-donation-inner::after { display: none; }
+.hiwaldorf-donation-title { font-weight: 700; white-space: nowrap; }
+.hiwaldorf-donation-meter { min-width: 0; }
+.hiwaldorf-donation-values {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    column-gap: 12px;
+    row-gap: 2px;
+    margin-bottom: 4px;
+    color: #80634a;
+    font-variant-numeric: tabular-nums;
+    font-size: 13px;
+}
+.hiwaldorf-donation-values strong,
+.hiwaldorf-donation-percent { color: #a24219; font-weight: 700; }
+.hiwaldorf-donation-track {
+    height: 8px;
+    overflow: hidden;
+    background: #eadccd;
+    border-radius: 8px;
+}
+.hiwaldorf-donation-fill {
+    display: block;
+    height: 100%;
+    background: #d56a30;
+    border-radius: 8px;
+}
+#masthead .hiwaldorf-donation a.hiwaldorf-donation-cta {
+    display: inline-block;
+    padding: 7px 12px;
+    border-radius: 3px;
+    background: #b83813;
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+}
+#masthead .hiwaldorf-donation a.hiwaldorf-donation-cta:hover,
+#masthead .hiwaldorf-donation a.hiwaldorf-donation-cta:focus {
+    background: #9d2d0e;
+    color: #fff;
+}
+#masthead .hiwaldorf-donation a.hiwaldorf-donation-cta:focus-visible {
+    outline: 2px solid #80300c;
+    outline-offset: 3px;
+}
+@media (max-width: 767px) {
+    .hiwaldorf-donation .hiwaldorf-donation-inner {
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 7px 12px;
+        padding-top: 8px;
+        padding-bottom: 10px;
+    }
+    .hiwaldorf-donation-title { grid-column: 1; grid-row: 1; }
+    .hiwaldorf-donation-meter { grid-column: 1 / -1; grid-row: 2; }
+    .hiwaldorf-donation-cta { grid-column: 2; grid-row: 1; font-size: 13px; }
+}
+@media print { .hiwaldorf-donation { display: none !important; } }
